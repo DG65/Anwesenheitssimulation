@@ -49,6 +49,12 @@ Overview: "Show today's schedule" shows in advance what would be replayed today.
 
 While the simulation is running, nothing is learned. The module follows the language of your Symcon (English or German).
 
+## de — Versionsinformation (0.3.5)
+- Neu: Protokoll. „Protokoll anzeigen“ listet, was die Simulation in den letzten Tagen geschaltet hat und warum.
+
+## en — Release notes (0.3.5)
+- New: log. "Show log" lists what the simulation switched in the last days and why.
+
 ## de — Versionsinformation (0.3.4)
 - Neu: „Schwellen vorschlagen“ schlägt glatte Zahlen vor.
 

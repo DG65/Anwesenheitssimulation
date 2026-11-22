@@ -107,6 +107,9 @@ class DG65Anwesenheitssimulation extends IPSModule
         '0.3.4' => [
             '• "Suggest thresholds" now proposes round numbers (e.g. 400 instead of 398.7).',
         ],
+        '0.3.5' => [
+            '• 📜 New log: "Show log" lists what the simulation switched in the last days and why (start, settling in, reference day, end).',
+        ],
     ];
     private const REPO_URL     = 'https://github.com/DG65/Anwesenheitssimulation';
     // Modul-Thread im Symcon-Forum. FORUM_THREAD ist der Stand des Hinweises: Wer den Hinweis früher
@@ -270,6 +273,13 @@ class DG65Anwesenheitssimulation extends IPSModule
         // damit die Vorbild-Tage ihre Dämmerung auch nach einem Modul-Resync behalten.
         $twilightNew = !$this->twilightID();
         $this->MaintainVariable('Twilight', $this->t('Measured twilight (internal)'), VARIABLETYPE_STRING, '', 98, true);
+        // Protokoll der Simulation (JSON-Liste [Zeit, Text]): was geschaltet wurde und warum.
+        $journalNew = !@IPS_GetObjectIDByIdent('Journal', $this->InstanceID);
+        $this->MaintainVariable('Journal', $this->t('Log (internal)'), VARIABLETYPE_STRING, '', 97, true);
+        if ($journalNew && ($jid = @IPS_GetObjectIDByIdent('Journal', $this->InstanceID))) {
+            $this->SetValue('Journal', '[]');
+            IPS_SetHidden($jid, true); // nur bei der Neuanlage voreinstellen
+        }
         if ($twilightNew && ($twid = $this->twilightID())) {
             $this->SetValue('Twilight', '{}');
             IPS_SetHidden($twid, true); // nur bei der Neuanlage voreinstellen
@@ -567,6 +577,32 @@ class DG65Anwesenheitssimulation extends IPSModule
             return $this->t('ℹ️ No active channel with a valid target variable — nothing to import.');
         }
         return $this->t('📥 Archive import:') . "\n" . implode("\n", $lines);
+    }
+
+    /**
+     * ANWSIM_ShowLog($id): string — das Protokoll der letzten sieben Tage: wann die Simulation gestartet und
+     * beendet wurde, was sie geschaltet hat und warum (Einschwingen, Vorbild-Tag, Endaktion, Fehlschlag).
+     */
+    public function ShowLog(): string
+    {
+        $list = @IPS_GetObjectIDByIdent('Journal', $this->InstanceID) ? json_decode((string)$this->GetValue('Journal'), true) : [];
+        $from = strtotime('-7 days', strtotime('today', $this->now()));
+        $lines = [];
+        $day = '';
+        foreach (is_array($list) ? $list : [] as $row) {
+            $ts = (int)($row[0] ?? 0);
+            if ($ts < $from) {
+                continue;
+            }
+            if (date('Y-m-d', $ts) !== $day) {
+                $day = date('Y-m-d', $ts);
+                $lines[] = ($lines ? "\n" : '') . $this->fmtDay($day);
+            }
+            $lines[] = date('H:i:s', $ts) . '  ' . (string)($row[1] ?? '');
+        }
+        return count($lines) > 0
+            ? $this->t('📜 Log of the last 7 days:') . "\n" . implode("\n", $lines)
+            : $this->t('📜 The log is empty — it fills as soon as the simulation runs.');
     }
 
     /**
@@ -1203,6 +1239,11 @@ class DG65Anwesenheitssimulation extends IPSModule
     {
         $wasActive = $this->isActive();
         $this->SetValue('Active', $active);
+        if ($wasActive !== $active) {
+            $this->journal($active
+                ? $this->t('▶️ Simulation started (%s)', $this->sourceText($source))
+                : $this->t('⏹ Simulation stopped (%s)', $this->sourceText($source)));
+        }
         if ($active) {
             $now = $this->now();
             if (!$wasActive) {
@@ -1244,6 +1285,33 @@ class DG65Anwesenheitssimulation extends IPSModule
             $this->updateScheduleView();
         }
         $this->SendDebug('Simulation', ($active ? 'started' : 'stopped') . ' (' . $source . ')', 0);
+    }
+
+    /** Wer gestartet/beendet hat, in Worten fürs Protokoll. */
+    private function sourceText(string $source): string
+    {
+        switch ($source) {
+            case 'switch':
+                return $this->t('switch "Simulation active"');
+            case 'trigger variable':
+                return $this->t('trigger variable');
+            case 'trigger variable (delayed)':
+                return $this->t('trigger variable, after the start delay');
+            default:
+                return $this->t('button in the form or script');
+        }
+    }
+
+    /** Hängt eine Zeile ans Protokoll (die letzten 400 bleiben). */
+    private function journal(string $text): void
+    {
+        if (!@IPS_GetObjectIDByIdent('Journal', $this->InstanceID)) {
+            return;
+        }
+        $list = json_decode((string)$this->GetValue('Journal'), true);
+        $list = is_array($list) ? $list : [];
+        $list[] = [$this->now(), $text];
+        $this->SetValue('Journal', json_encode(array_slice($list, -400)));
     }
 
     /** Endaktion: nichts tun, Zustand von vor dem Start wiederherstellen oder alle abgespielten Kanäle ausschalten. */
@@ -1513,7 +1581,7 @@ class DG65Anwesenheitssimulation extends IPSModule
             if ($target !== null) {
                 $current = $this->normalizeValue(GetValue($tid));
                 if (!$this->sameValue($current, $target)) {
-                    $this->execute($ch, $target, $refDate);
+                    $this->execute($ch, $target, $refDate, '', true);
                 }
             }
             $plan['channels'][$tid]['playedUpTo'] = $now;
@@ -1540,7 +1608,7 @@ class DG65Anwesenheitssimulation extends IPSModule
         return $value;
     }
 
-    private function execute(array $ch, $value, string $refDate, string $why = ''): void
+    private function execute(array $ch, $value, string $refDate, string $why = '', bool $settling = false): void
     {
         $tid = (int)$ch['TargetID'];
         if (!IPS_VariableExists($tid)) {
@@ -1566,6 +1634,7 @@ class DG65Anwesenheitssimulation extends IPSModule
             // $this->LogMessage statt IPS_LogMessage (SUITE.md Store-Review Punkt 15): die Instanz ist Absender.
             $this->LogMessage($this->t('Switching failed: %1$s (variable #%2$s)%3$s', $label, $tid, $error !== '' ? ' — ' . $error : ''), KL_WARNING);
             $this->setStringIfChanged('LastAction', $this->t('%1$s: ⚠️ %2$s failed', date('H:i:s', $this->now()), $label));
+            $this->journal($this->t('⚠️ %s failed', $label));
             if ($this->ReadPropertyBoolean('NotifyFailure')) {
                 // Eine defekte Lampe schlägt bei jeder Schaltung fehl — je Kanal höchstens eine Meldung am Tag.
                 $today = date('Y-m-d', $this->now());
@@ -1584,6 +1653,9 @@ class DG65Anwesenheitssimulation extends IPSModule
             }
             return;
         }
+        $this->journal($label . ' (' . ($why !== '' ? $why : ($settling
+            ? $this->t('settling in at the start, reference day %s', $this->fmtDay($refDate))
+            : $this->t('reference day %s', $this->fmtDay($refDate)))) . ')');
         if ($why !== '') {
             $this->SendDebug('End', $label . ' (' . $why . ')', 0);
             $this->setStringIfChanged('LastAction', $this->t('%1$s: %2$s (%3$s)', date('H:i:s', $this->now()), $label, $why));
@@ -2664,6 +2736,7 @@ class DG65Anwesenheitssimulation extends IPSModule
                     ['type' => 'Button', 'caption' => '▶️ Start simulation now', 'onClick' => 'echo ANWSIM_SetActive($id, true);'],
                     ['type' => 'Button', 'caption' => '⏹ Stop simulation', 'onClick' => 'echo ANWSIM_SetActive($id, false);'],
                     ['type' => 'Button', 'caption' => '📅 Show today\'s schedule', 'onClick' => 'echo ANWSIM_Preview($id);'],
+                    ['type' => 'Button', 'caption' => '📜 Show log', 'onClick' => 'echo ANWSIM_ShowLog($id);'],
                 ]],
                 ['type' => 'Label', 'caption' => 'The switch "Simulation active" below the instance does the same — also from WebFront/tile, by event or script.'],
                 ['type' => 'ExpansionPanel', 'expanded' => false, 'caption' => '▶️  Start and end', 'items' => [

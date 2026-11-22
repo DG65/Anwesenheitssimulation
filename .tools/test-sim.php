@@ -1073,6 +1073,24 @@ check('Jede Erklärung (…Hint) steht direkt hinter ihrem Feld', $looseDe === [
 $GLOBALS['LANG'] = 'en'; AnwsimTest::resetLanguage(); [$longEn, $looseEn] = $measure(form($m17)); $GLOBALS['LANG'] = 'de'; AnwsimTest::resetLanguage();
 check('Englisch: kein Eingabefeld mit mehr als 40 Zeichen Beschriftung', $longEn === [] && $looseEn === [], implode(', ', $longEn));
 
+heading('32. Protokoll: was die Simulation geschaltet hat und warum (0.3.5, Frage aus dem Forum)');
+mkvar(830, VARIABLETYPE_BOOLEAN, false, 'Esslampe', '', 1, true); mkvar(831, VARIABLETYPE_BOOLEAN, false, 'Abwesend', '', 1, false);
+clock('2026-11-02 12:00:00');
+$m18 = $mk(722, [['Caption' => 'Essen', 'TargetID' => 830, 'Mode' => 1, 'TimeRef' => 0, 'JitterMin' => 0]]); $m18->props['MinDayEvents'] = 0; $m18->props['TriggerID'] = 831; $m18->props['EndAction'] = 2; $m18->ApplyChanges();
+check('Leeres Protokoll sagt, wann es sich füllt', str_contains($m18->ShowLog(), 'Das Protokoll ist leer'));
+foreach ([['2026-11-06 15:00:00', true], ['2026-11-06 17:00:00', false], ['2026-11-06 19:00:00', true], ['2026-11-06 22:00:00', false]] as [$tt, $v]) { clock($tt); fire($m18, 830, $v); }
+clock('2026-11-13 16:05:00'); fire($m18, 831, true);   // Auslöser: Simulation startet, Vorbild-Tag hat um 16:05 „An"
+clock('2026-11-13 17:00:00'); $m18->Tick();            // Vorbild-Tag: 17:00 Aus
+clock('2026-11-13 18:10:00'); fire($m18, 831, false);  // Rückkehr: Endaktion „ausschalten" (ist schon aus)
+clock('2026-11-13 19:30:00'); $m18->SetActive(true); clock('2026-11-13 19:31:00'); $m18->SetActive(false);
+$log = $m18->ShowLog();
+check('Start und Ende stehen mit ihrem Auslöser im Protokoll', str_contains($log, '16:05:00  ▶️ Simulation gestartet (Auslöser-Variable)') && str_contains($log, '18:10:00  ⏹ Simulation beendet (Auslöser-Variable)') && str_contains($log, '19:30:00  ▶️ Simulation gestartet (Knopf im Formular oder Skript)'), $log);
+check('Einschwingen beim Start ist als solches erkennbar', str_contains($log, '16:05:00  Essen → An (Einschwingen beim Start, Vorbild-Tag Fr 06.11.2026)'), $log);
+check('Schaltung nach Vorbild-Tag und Endaktion mit ihrem Grund', str_contains($log, '17:00:00  Essen → Aus (Vorbild-Tag Fr 06.11.2026)') && str_contains($log, '19:31:00  Essen → Aus (am Ende der Simulation ausgeschaltet)'), $log);
+check('Tagesüberschrift im deutschen Datumsformat, Knopf im Formular', str_contains($log, 'Fr 13.11.2026') && str_contains(formText(form($m18)), '📜 Protokoll anzeigen'));
+clock('2026-11-25 12:00:00');
+check('Nach mehr als 7 Tagen erscheinen die alten Einträge nicht mehr', str_contains($m18->ShowLog(), 'Das Protokoll ist leer'));
+
 heading('12. Fehlgeschlagene Schaltung landet dauerhaft im Protokoll (über $this->LogMessage)');
 $m->props['Channels'] = json_encode([['Caption' => 'Kaputt', 'TargetID' => 100, 'Mode' => 1, 'TimeRef' => 0, 'JitterMin' => 0]]);
 $m->ApplyChanges();

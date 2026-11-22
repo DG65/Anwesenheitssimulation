@@ -3,7 +3,7 @@
 # DG65-Toolkit Presence Simulation
 
 ![Symcon](https://img.shields.io/badge/Symcon-PHPModul-blue)
-![Module Version](https://img.shields.io/badge/Module_Version-0.3.4-blue)
+![Module Version](https://img.shields.io/badge/Module_Version-0.3.5-blue)
 ![Symcon Version](https://img.shields.io/badge/Symcon_Version-9.0%2B-blue)
 ![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-lightgrey)
 ![Check Style](https://github.com/DG65/Anwesenheitssimulation/actions/workflows/check-style.yml/badge.svg)
@@ -118,6 +118,7 @@ echo ANWSIM_ForgetChannel(12345, 'Living room'); // discard the learned data of 
 echo ANWSIM_ImportArchive(12345);                // fill the learning memory from the archive
 echo ANWSIM_Discover(12345);                     // find suitable variables (fills the suggestion list in the form)
 echo ANWSIM_TestNotification(12345);             // test notification to the chosen visualizations
+echo ANWSIM_ShowLog(12345);                      // log of the last 7 days: what was switched and why
 ```
 
 Instance variables: `Active` (simulation active, boolean with action), `LastAction` (last switching),

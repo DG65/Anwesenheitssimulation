@@ -3,7 +3,7 @@
 # DG65-Toolkit Anwesenheitssimulation
 
 ![Symcon](https://img.shields.io/badge/Symcon-PHPModul-blue)
-![Modul Version](https://img.shields.io/badge/Modul_Version-0.3.4-blue)
+![Modul Version](https://img.shields.io/badge/Modul_Version-0.3.5-blue)
 ![Symcon Version](https://img.shields.io/badge/Symcon_Version-9.0%2B-blue)
 ![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-lightgrey)
 ![Check Style](https://github.com/DG65/Anwesenheitssimulation/actions/workflows/check-style.yml/badge.svg)
@@ -119,6 +119,7 @@ echo ANWSIM_ForgetChannel(12345, 'Wohnzimmer'); // Gelerntes eines Kanals verwer
 echo ANWSIM_ImportArchive(12345);               // Lernspeicher aus dem Archiv füllen
 echo ANWSIM_Discover(12345);                    // passende Variablen suchen (füllt die Vorschlagsliste im Formular)
 echo ANWSIM_TestNotification(12345);            // Probemeldung an die gewählten Visualisierungen
+echo ANWSIM_ShowLog(12345);                     // Protokoll der letzten 7 Tage: was geschaltet wurde und warum
 ```
 
 Instanzvariablen: `Active` (Simulation aktiv, Bool mit Aktion), `LastAction` (Letzte Schaltung),

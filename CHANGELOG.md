@@ -3,6 +3,16 @@
 Alle nennenswerten Änderungen an diesem Modul werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
+## [0.3.5] - 2026-11-22
+
+### Added
+- **Protokoll** (Anlass: Roberto im Forum, Beitrag 10 — „Wie kann ich mir den heutigen Ablauf vom
+  Freitag anzeigen?"): Die versteckte Variable `Journal` hält die letzten 400 Einträge fest: Start
+  und Ende der Simulation mit Auslöser (Schalter, Formular/Skript, Auslöser-Variable), jede
+  Schaltung mit Grund (Einschwingen beim Start, Vorbild-Tag, Endaktion) und Fehlschläge.
+  „📜 Protokoll anzeigen" bzw. `ANWSIM_ShowLog()` zeigt die letzten 7 Tage. Die Vorschau lässt sich
+  nachträglich nicht wiederholen, weil der Vorbild-Tag bei jedem Start neu ausgelost wird.
+
 ## [0.3.4] - 2026-11-18
 
 ### Changed

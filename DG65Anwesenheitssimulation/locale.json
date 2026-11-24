@@ -1,7 +1,7 @@
 {
     "translations": {
         "de": {
-            "DG65Anwesenheitssimulation": "Anwesenheitssimulation",
+            "DG65Anwesenheitssimulation": "DG65-Toolkit Anwesenheitssimulation",
 
             "Simulation active": "Simulation aktiv",
             "Last switching": "Letzte Schaltung",

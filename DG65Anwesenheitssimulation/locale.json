@@ -46,7 +46,7 @@
             "The presence simulation makes an empty house look lived-in. It remembers when you really switch lights, shutters, sockets or the radio in everyday life — any switchable Symcon variable, from any module — and replays this real pattern as soon as nobody is home.": "Die Anwesenheitssimulation lässt ein leeres Haus bewohnt aussehen. Es merkt sich, wann ihr im Alltag wirklich Licht, Rollläden, Steckdosen oder das Radio schaltet — jede schaltbare Symcon-Variable, egal aus welchem Modul — und spielt dieses echte Muster ab, sobald niemand da ist.",
             "The benefit: no rigid schedules that any observer sees through after two evenings. Each day the module picks a real reference day of the same weekday from the last weeks, shifts it randomly by a few minutes and keeps the order between the rooms believable.": "Der Nutzen: keine starren Zeitpläne, die jeder Beobachter nach zwei Abenden durchschaut. Das Modul wählt jeden Tag einen echten Vorbild-Tag desselben Wochentags aus den letzten Wochen, verschiebt ihn zufällig um ein paar Minuten und hält die Reihenfolge zwischen den Räumen glaubwürdig — der Schein trügt.",
             "Start via the switch \"Simulation active\" (also from WebFront/tile or by script) or automatically through an absence/alarm variable. As long as the simulation is off, the module simply keeps learning.": "Starten per Schalter „Simulation aktiv\" (auch aus WebFront/Kachel oder per Skript) oder automatisch über eine Abwesenheits-/Alarm-Variable. Solange die Simulation aus ist, lernt das Modul einfach mit.",
-            "Got it – do not show again": "Verstanden – nicht mehr anzeigen",
+            "Got it – don't show again": "Verstanden – nicht mehr anzeigen",
             "Version %s:": "Version %s:",
             "🆕  New up to version %s": "🆕  Neu bis Version %s",
 
@@ -114,9 +114,9 @@
             "Max. offset — largest random time shift per day in minutes (± around the reference time). 0 = exactly as on the reference day; 10–20 look natural. With \"shared reference day\" all channels get the same relative offset, the order is kept.": "Versatz max. — größter zufälliger Zeitversatz pro Tag in Minuten (± um die Vorbild-Zeit). 0 = exakt wie am Vorbild-Tag; 10–20 wirken natürlich. Bei „gemeinsamer Vorbild-Tag\" bekommen alle Kanäle denselben relativen Versatz, die Reihenfolge bleibt.",
             "ℹ️ No channels created yet.": "ℹ️ Noch keine Kanäle angelegt.",
 
-            "💬  Feedback": "💬  Rückmeldungen",
-            "💬 The presence simulation has its own thread in the Symcon forum — questions, wishes and bug reports are welcome there.": "💬 Die Anwesenheitssimulation hat einen eigenen Thread im Symcon-Forum — Fragen, Wünsche und Fehlerberichte sind dort willkommen.",
-            "Open forum thread": "Zum Forum-Thread",
+            "💬  Feedback in the Symcon forum": "💬  Feedback im Symcon-Forum",
+            "Feedback, bugs and wishes are explicitly welcome in the forum thread.": "Rückmeldungen, Fehler und Wünsche sind ausdrücklich willkommen im Forum-Thread.",
+            "To the forum thread": "Zum Forums-Thread",
             "Questions and feedback: the module has its own thread in the Symcon forum.": "Fragen und Rückmeldungen: Das Modul hat einen eigenen Thread im Symcon-Forum.",
             "• 💬 The module now has its own thread in the Symcon forum — the feedback panel and the documentation link to it.": "• 💬 Das Modul hat jetzt einen eigenen Thread im Symcon-Forum — das Panel „Rückmeldungen\" und die Dokumentation verlinken ihn.",
             "Open repository": "Zum Repository",

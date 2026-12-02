@@ -2606,7 +2606,7 @@ class DG65Anwesenheitssimulation extends IPSModule
                 ['type' => 'Label', 'caption' => 'The presence simulation makes an empty house look lived-in. It remembers when you really switch lights, shutters, sockets or the radio in everyday life — any switchable Symcon variable, from any module — and replays this real pattern as soon as nobody is home.'],
                 ['type' => 'Label', 'caption' => 'The benefit: no rigid schedules that any observer sees through after two evenings. Each day the module picks a real reference day of the same weekday from the last weeks, shifts it randomly by a few minutes and keeps the order between the rooms believable.'],
                 ['type' => 'Label', 'caption' => 'Start via the switch "Simulation active" (also from WebFront/tile or by script) or automatically through an absence/alarm variable. As long as the simulation is off, the module simply keeps learning.'],
-                ['type' => 'Button', 'caption' => 'Got it – do not show again', 'onClick' => 'ANWSIM_AckPurposeIntro($id);'],
+                ['type' => 'Button', 'caption' => 'Got it – don\'t show again', 'onClick' => 'ANWSIM_AckPurposeIntro($id);'],
             ],
         ];
     }
@@ -2634,7 +2634,7 @@ class DG65Anwesenheitssimulation extends IPSModule
                 $items[] = ['type' => 'Label', 'caption' => $line];
             }
         }
-        $items[] = ['type' => 'Button', 'caption' => 'Got it – do not show again', 'onClick' => 'ANWSIM_AckNews($id);'];
+        $items[] = ['type' => 'Button', 'caption' => 'Got it – don\'t show again', 'onClick' => 'ANWSIM_AckNews($id);'];
         return [
             'type' => 'ExpansionPanel', 'name' => 'NewsPanel', 'expanded' => true,
             'caption' => $this->t('🆕  New up to version %s', array_key_last($pending)),
@@ -2669,7 +2669,8 @@ class DG65Anwesenheitssimulation extends IPSModule
                 ['type' => 'Label', 'caption' => 'Long absences: while the simulation is running the learning window stands still, and the time it ran does not count towards the window afterwards — the learned days do not run out, however long you are away. Switching happens to the second, as on the reference day (plus offset).'],
                 ['type' => 'Label', 'caption' => 'Several instances are allowed (e.g. per floor or flat). Each instance learns and replays independently.'],
                 ['type' => 'Label', 'caption' => 'Questions and feedback: the module has its own thread in the Symcon forum.'],
-                ['type' => 'Button', 'caption' => 'Open forum thread', 'onClick' => "echo '" . self::FORUM_URL . "';", 'link' => true],
+                ['type' => 'Button', 'caption' => 'To the forum thread', 'onClick' => "echo '" . self::FORUM_URL . "';", 'link' => true],
+                ['type' => 'Button', 'caption' => 'Open repository', 'onClick' => "echo '" . self::REPO_URL . "';", 'link' => true],
             ],
         ];
     }
@@ -2899,12 +2900,13 @@ class DG65Anwesenheitssimulation extends IPSModule
         }
         return [
             'type' => 'ExpansionPanel', 'name' => 'ForumHintPanel', 'expanded' => true,
-            'caption' => '💬  Feedback',
+            // Wortlaut verbundweit einheitlich (SUITE.md Formular-Optik Punkt 4, Dietmar 02.12.2026): ein Satz,
+            // zwei Knoepfe ohne Emoji, kein Repository-Knopf (der steht im Doku-Panel). Fassung fuer Stable-Module.
+            'caption' => '💬  Feedback in the Symcon forum',
             'items' => [
-                ['type' => 'Label', 'caption' => '💬 The presence simulation has its own thread in the Symcon forum — questions, wishes and bug reports are welcome there.'],
-                ['type' => 'Button', 'caption' => 'Open forum thread', 'onClick' => "echo '" . self::FORUM_URL . "';", 'link' => true],
-                ['type' => 'Button', 'caption' => 'Open repository', 'onClick' => "echo '" . self::REPO_URL . "';", 'link' => true],
-                ['type' => 'Button', 'caption' => 'Got it – do not show again', 'onClick' => 'ANWSIM_AckForumHint($id);'],
+                ['type' => 'Label', 'caption' => 'Feedback, bugs and wishes are explicitly welcome in the forum thread.'],
+                ['type' => 'Button', 'caption' => 'To the forum thread', 'onClick' => "echo '" . self::FORUM_URL . "';", 'link' => true],
+                ['type' => 'Button', 'caption' => 'Got it – don\'t show again', 'onClick' => 'ANWSIM_AckForumHint($id);'],
             ],
         ];
     }

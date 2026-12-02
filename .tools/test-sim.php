@@ -395,7 +395,17 @@ check('Feiertags-Auswahl: 16 Bundesländer + Österreich + Schweiz + „nicht be
 check('Kein Maschinen-Datum JJJJ-MM-TT im Formular (Regel 9b)', !preg_match('/\d{4}-\d{2}-\d{2}/', $txt));
 check('Keine Ersatz-Umlaute (ue/ae/oe) in sichtbaren Formulartexten', !preg_match('/\b(fuer|ueber|zurueck|aendern|loeschen|Rueck)/i', $txt));
 check('Kein Link-Button trägt die URL direkt in "link"', !preg_match('/"link":"http/', $txt));
-check('Panel „Rückmeldungen" und Doku verlinken den Forum-Thread 144973', substr_count($txt, 'community.symcon.de/t/144973') === 2 && str_contains($txt, 'Zum Forum-Thread') && str_contains($txt, 'eigenen Thread im Symcon-Forum'));
+check('Feedback-Hinweis und Doku verlinken den Forum-Thread 144973', substr_count($txt, 'community.symcon.de/t/144973') === 2 && substr_count($txt, 'Zum Forums-Thread') === 2 && str_contains($txt, 'eigenen Thread im Symcon-Forum'));
+// Einheitlicher Wortlaut des Feedback-Hinweises (SUITE.md Formular-Optik Punkt 4, 02.12.2026).
+$fh = array_values(array_filter($f['elements'], fn($e) => ($e['name'] ?? '') === 'ForumHintPanel'))[0] ?? ['items' => []];
+$fhLabels  = array_values(array_filter($fh['items'], fn($e) => $e['type'] === 'Label'));
+$fhButtons = array_values(array_filter($fh['items'], fn($e) => $e['type'] === 'Button'));
+check('Feedback-Hinweis: Titel „💬  Feedback im Symcon-Forum", aufgeklappt', ($fh['caption'] ?? '') === '💬  Feedback im Symcon-Forum' && ($fh['expanded'] ?? false) === true);
+check('Feedback-Hinweis: genau ein Satz im Wortlaut für Stable-Module', count($fhLabels) === 1 && $fhLabels[0]['caption'] === 'Rückmeldungen, Fehler und Wünsche sind ausdrücklich willkommen im Forum-Thread.');
+check('Feedback-Hinweis: genau zwei Knöpfe ohne Emoji, kein Repository-Knopf', count($fhButtons) === 2 && $fhButtons[0]['caption'] === 'Zum Forums-Thread' && ($fhButtons[0]['link'] ?? false) === true && $fhButtons[1]['caption'] === 'Verstanden – nicht mehr anzeigen' && !str_contains(formText($fh), 'github.com'));
+$en = rawForm($m); $fhEn = array_values(array_filter($en['elements'], fn($e) => ($e['name'] ?? '') === 'ForumHintPanel'))[0] ?? ['items' => []];
+check('Feedback-Hinweis englisch im vorgegebenen Wortlaut', ($fhEn['caption'] ?? '') === '💬  Feedback in the Symcon forum' && str_contains(formText($fhEn), 'To the forum thread') && str_contains(formText($fhEn), "Got it – don't show again"));
+check('Repository-Link steht im Doku-Panel', str_contains(formText($f['elements'][2]), 'github.com/DG65/Anwesenheitssimulation') && str_contains(formText($f['elements'][2]), 'Zum Repository'));
 // Wer den Hinweis vor 0.3.1 weggeklickt hat (als es noch keinen Thread gab), sieht ihn mit dem Link einmal wieder.
 $m->attrs['ForumHintGone'] = true;
 check('Alt-Bestand „weggeklickt": Hinweis mit dem neuen Link erscheint einmal wieder', count(array_filter(form($m)['elements'], fn($e) => ($e['name'] ?? '') === 'ForumHintPanel')) === 1);

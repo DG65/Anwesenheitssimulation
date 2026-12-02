@@ -306,6 +306,8 @@
             "📜 The log is empty — it fills as soon as the simulation runs.": "📜 Das Protokoll ist leer — es füllt sich, sobald die Simulation läuft.",
             "📜 Show log": "📜 Protokoll anzeigen",
             "• 📜 New log: \"Show log\" lists what the simulation switched in the last days and why (start, settling in, reference day, end).": "• 📜 Neues Protokoll: „Protokoll anzeigen\" listet, was die Simulation in den letzten Tagen geschaltet hat und warum (Start, Einschwingen, Vorbild-Tag, Ende).",
+            "• Form: the feedback hint is shorter, the link to the repository now sits under \"Documentation & help\".": "• Formular: Der Feedback-Hinweis ist kürzer, der Link zum Repository steht jetzt unter „Dokumentation & Hilfe\".",
+            "• Object tree: the type column now shows the module with its brand name.": "• Objektbaum: Die Typ-Spalte zeigt das Modul jetzt mit seinem Markennamen.",
             "Active — channels configured, the module is learning or replaying": "Aktiv — Kanäle konfiguriert, das Modul lernt bzw. spielt ab",
             "Inactive — no channel with a valid target variable configured yet": "Inaktiv — noch kein Kanal mit gültiger Zielvariable konfiguriert"
         }

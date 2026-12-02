@@ -110,6 +110,10 @@ class DG65Anwesenheitssimulation extends IPSModule
         '0.3.5' => [
             '• 📜 New log: "Show log" lists what the simulation switched in the last days and why (start, settling in, reference day, end).',
         ],
+        '0.3.6' => [
+            '• Form: the feedback hint is shorter, the link to the repository now sits under "Documentation & help".',
+            '• Object tree: the type column now shows the module with its brand name.',
+        ],
     ];
     private const REPO_URL     = 'https://github.com/DG65/Anwesenheitssimulation';
     // Modul-Thread im Symcon-Forum. FORUM_THREAD ist der Stand des Hinweises: Wer den Hinweis früher

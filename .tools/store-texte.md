@@ -1,8 +1,9 @@
 # Store-Texte (Bundle eu.dg.anwesenheitssimulation)
 
-Stand 17.11.2026 — Beta eingereicht und sofort veröffentlicht: Release 21508, Commit cb8f0c6
-(0.3.0 Build 8), Kategorien Sicherheit (2) und Komfort (3), `close_lower_channels` = 0.
-Stable: noch keine (erste Stable nur auf Dietmars Wunsch).
+Stand 02.12.2026 — Beta und Stable laufen auf demselben Commit (Release-Regel in SUITE.md),
+Kategorien Sicherheit (2) und Komfort (3), `close_lower_channels` = 0. Erste Stable auf Dietmars
+Wort vom 02.12.2026 („Ja, push Stable"); solange noch keine Stable freigegeben ist, trägt die
+Stable-Einreichung die Gesamtliste „Erste Stable-Veröffentlichung" als Versionsinformation.
 
 **Store-Name weicht vom Modulnamen ab.** Der Store erlaubt höchstens 30 Zeichen;
 „DG65-Toolkit Anwesenheitssimulation" hat 35. Dietmar hat am 17.11.2026 „DG65-Toolkit
@@ -48,6 +49,14 @@ Notifications: if desired, you get a push notification when a switching fails or
 Overview: "Show today's schedule" shows in advance what would be replayed today. The variable "Today's schedule" shows the current and the next state per channel in the visualization. "Last switching" and "Next switching" are available as variables, too.
 
 While the simulation is running, nothing is learned. The module follows the language of your Symcon (English or German).
+
+## de — Versionsinformation (0.3.6)
+- Neu: Der Feedback-Hinweis im Formular ist kürzer, der Link zum Repository steht unter „Dokumentation & Hilfe“.
+- Neu: Die Typ-Spalte im Objektbaum zeigt das Modul mit seinem Markennamen.
+
+## en — Release notes (0.3.6)
+- New: The feedback hint in the form is shorter, the link to the repository sits under "Documentation & help".
+- New: The type column of the object tree shows the module with its brand name.
 
 ## de — Versionsinformation (0.3.5)
 - Neu: Protokoll. „Protokoll anzeigen“ listet, was die Simulation in den letzten Tagen geschaltet hat und warum.

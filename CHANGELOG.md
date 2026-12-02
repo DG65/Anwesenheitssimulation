@@ -3,6 +3,17 @@
 Alle nennenswerten Änderungen an diesem Modul werden hier dokumentiert.
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.0.0/).
 
+## [0.3.6] - 2026-12-02
+
+### Changed
+- **Feedback-Hinweis im verbundweit einheitlichen Wortlaut** (SUITE.md Formular-Optik Punkt 4,
+  Dietmar 02.12.2026): Titel „💬  Feedback im Symcon-Forum", ein Satz, zwei Knöpfe („Zum
+  Forums-Thread", „Verstanden – nicht mehr anzeigen"). Der Repository-Knopf steht jetzt im Panel
+  „Dokumentation & Hilfe".
+- **Typ-Spalte im Objektbaum** (SUITE.md „Typ-Spalte: lesbarer Modulname über locale.json",
+  24.11.2026): Das Modul erscheint als „DG65-Toolkit Anwesenheitssimulation" statt
+  „Anwesenheitssimulation". `module.json` bleibt unverändert.
+
 ## [0.3.5] - 2026-11-22
 
 ### Added
